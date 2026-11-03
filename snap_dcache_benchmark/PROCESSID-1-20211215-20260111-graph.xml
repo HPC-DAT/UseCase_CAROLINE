@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graph>
+  <version>1.0</version>
+  <node id="read-0">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <bandNames/>
+      <copyMetadata>true</copyMetadata>
+      <file>/project/caroline/Data/radar_data/sentinel1/s1_asc_t171/IW_SLC__1SDV_VVVH/20211215/S1A_IW_SLC__1SDV_20211215T112532_20211215T112559_041018_04DF66_0D34.zip</file>
+      <formatName/>
+      <geometryRegion/>
+      <maskNames/>
+      <pixelRegion/>
+      <polygonRegion/>
+      <useAdvancedOptions>false</useAdvancedOptions>
+      <vectorFile/>
+    </parameters>
+  </node>
+  <node id="read-1">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <bandNames/>
+      <copyMetadata>true</copyMetadata>
+      <file>/project/caroline/Data/radar_data/sentinel1/s1_asc_t171/IW_SLC__1SDV_VVVH/20211215/S1A_IW_SLC__1SDV_20211215T112532_20211215T112559_041018_04DF66_3BAB.zip</file>
+      <formatName/>
+      <geometryRegion/>
+      <maskNames/>
+      <pixelRegion/>
+      <polygonRegion/>
+      <useAdvancedOptions>false</useAdvancedOptions>
+      <vectorFile/>
+    </parameters>
+  </node>
+  <node id="read-2">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <bandNames/>
+      <copyMetadata>true</copyMetadata>
+      <file>/project/caroline/Data/radar_data/sentinel1/s1_asc_t171/IW_SLC__1SDV_VVVH/20260111/S1A_IW_SLC__1SDV_20260111T112525_20260111T112552_062718_07DD46_2BAD.zip</file>
+      <formatName/>
+      <geometryRegion/>
+      <maskNames/>
+      <pixelRegion/>
+      <polygonRegion/>
+      <useAdvancedOptions>false</useAdvancedOptions>
+      <vectorFile/>
+    </parameters>
+  </node>
+  <node id="slice-assembly-0">
+    <operator>SliceAssembly</operator>
+    <sources>
+      <sourceProduct refid="read-0"/>
+      <sourceProduct.1 refid="read-1"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations>VV</selectedPolarisations>
+    </parameters>
+  </node>
+  <node id="topsar-split-0-IW2">
+    <operator>TOPSAR-Split</operator>
+    <sources>
+      <sourceProduct refid="slice-assembly-0"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <firstBurstIndex>1</firstBurstIndex>
+      <lastBurstIndex>9999</lastBurstIndex>
+      <selectedPolarisations>VV</selectedPolarisations>
+      <subswath>IW2</subswath>
+      <wktAoi>POLYGON((103.57286484300595 1.4831514640053896, 104.06860431120361 1.4878443888087174, 104.06203200764794 1.1743366332880831, 103.5681703404662 1.1677657024466066, 103.57286484300595 1.4831514640053896))</wktAoi>
+    </parameters>
+  </node>
+  <node id="apply-orbit-file-0-IW2">
+    <operator>Apply-Orbit-File</operator>
+    <sources>
+      <sourceProduct refid="topsar-split-0-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <continueOnFail>false</continueOnFail>
+      <orbitType>Sentinel Precise (Auto Download)</orbitType>
+      <polyDegree>3</polyDegree>
+    </parameters>
+  </node>
+  <node id="topsar-split-1-IW2">
+    <operator>TOPSAR-Split</operator>
+    <sources>
+      <sourceProduct refid="read-2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <firstBurstIndex>1</firstBurstIndex>
+      <lastBurstIndex>9999</lastBurstIndex>
+      <selectedPolarisations>VV</selectedPolarisations>
+      <subswath>IW2</subswath>
+      <wktAoi>POLYGON((103.57286484300595 1.4831514640053896, 104.06860431120361 1.4878443888087174, 104.06203200764794 1.1743366332880831, 103.5681703404662 1.1677657024466066, 103.57286484300595 1.4831514640053896))</wktAoi>
+    </parameters>
+  </node>
+  <node id="apply-orbit-file-1-IW2">
+    <operator>Apply-Orbit-File</operator>
+    <sources>
+      <sourceProduct refid="topsar-split-1-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <continueOnFail>false</continueOnFail>
+      <orbitType>Sentinel Precise (Auto Download)</orbitType>
+      <polyDegree>3</polyDegree>
+    </parameters>
+  </node>
+  <node id="back-geocoding-IW2">
+    <operator>Back-Geocoding</operator>
+    <sources>
+      <sourceProduct refid="apply-orbit-file-0-IW2"/>
+      <sourceProduct.1 refid="apply-orbit-file-1-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <demName>SRTM 3Sec</demName>
+      <demResamplingMethod>BICUBIC_INTERPOLATION</demResamplingMethod>
+      <disableReramp>false</disableReramp>
+      <externalDEMFile/>
+      <externalDEMNoDataValue>0</externalDEMNoDataValue>
+      <maskOutAreaWithoutElevation>false</maskOutAreaWithoutElevation>
+      <outputDerampDemodPhase>false</outputDerampDemodPhase>
+      <outputRangeAzimuthOffset>false</outputRangeAzimuthOffset>
+      <resamplingType>BISINC_5_POINT_INTERPOLATION</resamplingType>
+    </parameters>
+  </node>
+  <node id="enhanced-spectral-diversity-IW2">
+    <operator>Enhanced-Spectral-Diversity</operator>
+    <sources>
+      <sourceProduct refid="back-geocoding-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <cohThreshold>0.3</cohThreshold>
+      <doNotWriteTargetBands>false</doNotWriteTargetBands>
+      <esdEstimator>Periodogram</esdEstimator>
+      <fineWinAccAzimuth>16</fineWinAccAzimuth>
+      <fineWinAccRange>16</fineWinAccRange>
+      <fineWinHeightStr>512</fineWinHeightStr>
+      <fineWinOversampling>128</fineWinOversampling>
+      <fineWinWidthStr>512</fineWinWidthStr>
+      <integrationMethod>L1 and L2</integrationMethod>
+      <maxTemporalBaseline>4</maxTemporalBaseline>
+      <numBlocksPerOverlap>10</numBlocksPerOverlap>
+      <overallAzimuthShift>0.0</overallAzimuthShift>
+      <overallRangeShift>0.0</overallRangeShift>
+      <temporalBaselineType>Number of images</temporalBaselineType>
+      <useSuppliedAzimuthShift>false</useSuppliedAzimuthShift>
+      <useSuppliedRangeShift>false</useSuppliedRangeShift>
+      <weightFunc>Inv Quadratic</weightFunc>
+      <xCorrThreshold>0.1</xCorrThreshold>
+    </parameters>
+  </node>
+  <node id="interferogram-IW2">
+    <operator>Interferogram</operator>
+    <sources>
+      <sourceProduct refid="enhanced-spectral-diversity-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <cohWinAz>10</cohWinAz>
+      <cohWinRg>10</cohWinRg>
+      <demName>SRTM 3Sec</demName>
+      <externalDEMApplyEGM>true</externalDEMApplyEGM>
+      <externalDEMFile/>
+      <externalDEMNoDataValue>0</externalDEMNoDataValue>
+      <includeCoherence>false</includeCoherence>
+      <orbitDegree>3</orbitDegree>
+      <outputElevation>true</outputElevation>
+      <outputFlatEarthPhase>true</outputFlatEarthPhase>
+      <outputLatLon>true</outputLatLon>
+      <outputTopoPhase>true</outputTopoPhase>
+      <squarePixel>true</squarePixel>
+      <srpNumberPoints>501</srpNumberPoints>
+      <srpPolynomialDegree>5</srpPolynomialDegree>
+      <subtractFlatEarthPhase>true</subtractFlatEarthPhase>
+      <subtractTopographicPhase>true</subtractTopographicPhase>
+      <tileExtensionPercent>100</tileExtensionPercent>
+    </parameters>
+  </node>
+  <node id="topsar-deburst-coreg-IW2">
+    <operator>TOPSAR-Deburst</operator>
+    <sources>
+      <sourceProduct refid="enhanced-spectral-diversity-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations/>
+    </parameters>
+  </node>
+  <node id="topsar-deburst-ifg-IW2">
+    <operator>TOPSAR-Deburst</operator>
+    <sources>
+      <sourceProduct refid="interferogram-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations/>
+    </parameters>
+  </node>
+  <node id="bandmaths-bandmaths-IW2">
+    <operator>BandMaths</operator>
+    <sources>
+      <sourceProduct refid="topsar-deburst-coreg-IW2"/>
+      <sourceProduct.1 refid="topsar-deburst-ifg-IW2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <targetBands>
+        <targetBand>
+          <name>i_IW2_VV_11Jan2026</name>
+          <expression>$1.i_IW2_VV_slv1_11Jan2026 * cos($2.fep_IW2_VV_15Dec2021_11Jan2026 + $2.topo_IW2_VV_15Dec2021_11Jan2026) - $1.q_IW2_VV_slv1_11Jan2026 * sin($2.fep_IW2_VV_15Dec2021_11Jan2026 + $2.topo_IW2_VV_15Dec2021_11Jan2026)</expression>
+          <type>float32</type>
+          <description/>
+          <unit>real</unit>
+          <no_data_value>NaN</no_data_value>
+        </targetBand>
+        <targetBand>
+          <name>q_IW2_VV_11Jan2026</name>
+          <expression>$1.i_IW2_VV_slv1_11Jan2026 * sin($2.fep_IW2_VV_15Dec2021_11Jan2026 + $2.topo_IW2_VV_15Dec2021_11Jan2026) + $1.q_IW2_VV_slv1_11Jan2026 * cos($2.fep_IW2_VV_15Dec2021_11Jan2026 + $2.topo_IW2_VV_15Dec2021_11Jan2026)</expression>
+          <type>float32</type>
+          <description/>
+          <unit>imaginary</unit>
+          <no_data_value>NaN</no_data_value>
+        </targetBand>
+        <targetBand>
+          <name>h2ph_IW2_VV_11Jan2026</name>
+          <expression>$2.topo_IW2_VV_15Dec2021_11Jan2026 / $2.elevation / (4 * PI / 0.05546576)</expression>
+          <type>float32</type>
+          <description/>
+          <unit>real</unit>
+          <no_data_value>NaN</no_data_value>
+        </targetBand>
+      </targetBands>
+      <variables/>
+    </parameters>
+  </node>
+  <node id="topsar-split-0-IW3">
+    <operator>TOPSAR-Split</operator>
+    <sources>
+      <sourceProduct refid="slice-assembly-0"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <firstBurstIndex>1</firstBurstIndex>
+      <lastBurstIndex>9999</lastBurstIndex>
+      <selectedPolarisations>VV</selectedPolarisations>
+      <subswath>IW3</subswath>
+      <wktAoi>POLYGON((103.57286484300595 1.4831514640053896, 104.06860431120361 1.4878443888087174, 104.06203200764794 1.1743366332880831, 103.5681703404662 1.1677657024466066, 103.57286484300595 1.4831514640053896))</wktAoi>
+    </parameters>
+  </node>
+  <node id="apply-orbit-file-0-IW3">
+    <operator>Apply-Orbit-File</operator>
+    <sources>
+      <sourceProduct refid="topsar-split-0-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <continueOnFail>false</continueOnFail>
+      <orbitType>Sentinel Precise (Auto Download)</orbitType>
+      <polyDegree>3</polyDegree>
+    </parameters>
+  </node>
+  <node id="topsar-split-1-IW3">
+    <operator>TOPSAR-Split</operator>
+    <sources>
+      <sourceProduct refid="read-2"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <firstBurstIndex>1</firstBurstIndex>
+      <lastBurstIndex>9999</lastBurstIndex>
+      <selectedPolarisations>VV</selectedPolarisations>
+      <subswath>IW3</subswath>
+      <wktAoi>POLYGON((103.57286484300595 1.4831514640053896, 104.06860431120361 1.4878443888087174, 104.06203200764794 1.1743366332880831, 103.5681703404662 1.1677657024466066, 103.57286484300595 1.4831514640053896))</wktAoi>
+    </parameters>
+  </node>
+  <node id="apply-orbit-file-1-IW3">
+    <operator>Apply-Orbit-File</operator>
+    <sources>
+      <sourceProduct refid="topsar-split-1-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <continueOnFail>false</continueOnFail>
+      <orbitType>Sentinel Precise (Auto Download)</orbitType>
+      <polyDegree>3</polyDegree>
+    </parameters>
+  </node>
+  <node id="back-geocoding-IW3">
+    <operator>Back-Geocoding</operator>
+    <sources>
+      <sourceProduct refid="apply-orbit-file-0-IW3"/>
+      <sourceProduct.1 refid="apply-orbit-file-1-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <demName>SRTM 3Sec</demName>
+      <demResamplingMethod>BICUBIC_INTERPOLATION</demResamplingMethod>
+      <disableReramp>false</disableReramp>
+      <externalDEMFile/>
+      <externalDEMNoDataValue>0</externalDEMNoDataValue>
+      <maskOutAreaWithoutElevation>false</maskOutAreaWithoutElevation>
+      <outputDerampDemodPhase>false</outputDerampDemodPhase>
+      <outputRangeAzimuthOffset>false</outputRangeAzimuthOffset>
+      <resamplingType>BISINC_5_POINT_INTERPOLATION</resamplingType>
+    </parameters>
+  </node>
+  <node id="enhanced-spectral-diversity-IW3">
+    <operator>Enhanced-Spectral-Diversity</operator>
+    <sources>
+      <sourceProduct refid="back-geocoding-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <cohThreshold>0.3</cohThreshold>
+      <doNotWriteTargetBands>false</doNotWriteTargetBands>
+      <esdEstimator>Periodogram</esdEstimator>
+      <fineWinAccAzimuth>16</fineWinAccAzimuth>
+      <fineWinAccRange>16</fineWinAccRange>
+      <fineWinHeightStr>512</fineWinHeightStr>
+      <fineWinOversampling>128</fineWinOversampling>
+      <fineWinWidthStr>512</fineWinWidthStr>
+      <integrationMethod>L1 and L2</integrationMethod>
+      <maxTemporalBaseline>4</maxTemporalBaseline>
+      <numBlocksPerOverlap>10</numBlocksPerOverlap>
+      <overallAzimuthShift>0.0</overallAzimuthShift>
+      <overallRangeShift>0.0</overallRangeShift>
+      <temporalBaselineType>Number of images</temporalBaselineType>
+      <useSuppliedAzimuthShift>false</useSuppliedAzimuthShift>
+      <useSuppliedRangeShift>false</useSuppliedRangeShift>
+      <weightFunc>Inv Quadratic</weightFunc>
+      <xCorrThreshold>0.1</xCorrThreshold>
+    </parameters>
+  </node>
+  <node id="interferogram-IW3">
+    <operator>Interferogram</operator>
+    <sources>
+      <sourceProduct refid="enhanced-spectral-diversity-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <cohWinAz>10</cohWinAz>
+      <cohWinRg>10</cohWinRg>
+      <demName>SRTM 3Sec</demName>
+      <externalDEMApplyEGM>true</externalDEMApplyEGM>
+      <externalDEMFile/>
+      <externalDEMNoDataValue>0</externalDEMNoDataValue>
+      <includeCoherence>false</includeCoherence>
+      <orbitDegree>3</orbitDegree>
+      <outputElevation>true</outputElevation>
+      <outputFlatEarthPhase>true</outputFlatEarthPhase>
+      <outputLatLon>true</outputLatLon>
+      <outputTopoPhase>true</outputTopoPhase>
+      <squarePixel>true</squarePixel>
+      <srpNumberPoints>501</srpNumberPoints>
+      <srpPolynomialDegree>5</srpPolynomialDegree>
+      <subtractFlatEarthPhase>true</subtractFlatEarthPhase>
+      <subtractTopographicPhase>true</subtractTopographicPhase>
+      <tileExtensionPercent>100</tileExtensionPercent>
+    </parameters>
+  </node>
+  <node id="topsar-deburst-coreg-IW3">
+    <operator>TOPSAR-Deburst</operator>
+    <sources>
+      <sourceProduct refid="enhanced-spectral-diversity-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations/>
+    </parameters>
+  </node>
+  <node id="topsar-deburst-ifg-IW3">
+    <operator>TOPSAR-Deburst</operator>
+    <sources>
+      <sourceProduct refid="interferogram-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations/>
+    </parameters>
+  </node>
+  <node id="bandmaths-bandmaths-IW3">
+    <operator>BandMaths</operator>
+    <sources>
+      <sourceProduct refid="topsar-deburst-coreg-IW3"/>
+      <sourceProduct.1 refid="topsar-deburst-ifg-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <targetBands>
+        <targetBand>
+          <name>i_IW3_VV_11Jan2026</name>
+          <expression>$1.i_IW3_VV_slv1_11Jan2026 * cos($2.fep_IW3_VV_15Dec2021_11Jan2026 + $2.topo_IW3_VV_15Dec2021_11Jan2026) - $1.q_IW3_VV_slv1_11Jan2026 * sin($2.fep_IW3_VV_15Dec2021_11Jan2026 + $2.topo_IW3_VV_15Dec2021_11Jan2026)</expression>
+          <type>float32</type>
+          <description/>
+          <unit>real</unit>
+          <no_data_value>NaN</no_data_value>
+        </targetBand>
+        <targetBand>
+          <name>q_IW3_VV_11Jan2026</name>
+          <expression>$1.i_IW3_VV_slv1_11Jan2026 * sin($2.fep_IW3_VV_15Dec2021_11Jan2026 + $2.topo_IW3_VV_15Dec2021_11Jan2026) + $1.q_IW3_VV_slv1_11Jan2026 * cos($2.fep_IW3_VV_15Dec2021_11Jan2026 + $2.topo_IW3_VV_15Dec2021_11Jan2026)</expression>
+          <type>float32</type>
+          <description/>
+          <unit>imaginary</unit>
+          <no_data_value>NaN</no_data_value>
+        </targetBand>
+        <targetBand>
+          <name>h2ph_IW3_VV_11Jan2026</name>
+          <expression>$2.topo_IW3_VV_15Dec2021_11Jan2026 / $2.elevation / (4 * PI / 0.05546576)</expression>
+          <type>float32</type>
+          <description/>
+          <unit>real</unit>
+          <no_data_value>NaN</no_data_value>
+        </targetBand>
+      </targetBands>
+      <variables/>
+    </parameters>
+  </node>
+  <node id="topsar-merge">
+    <operator>TOPSAR-Merge</operator>
+    <sources>
+      <sourceProduct refid="bandmaths-bandmaths-IW2"/>
+      <sourceProduct.1 refid="bandmaths-bandmaths-IW3"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations/>
+    </parameters>
+  </node>
+  <node id="subset">
+    <operator>Subset</operator>
+    <sources>
+      <sourceProduct refid="topsar-merge"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <bandNames/>
+      <copyMetadata>true</copyMetadata>
+      <fullSwath>false</fullSwath>
+      <geoRegion>POLYGON((103.57286484300595 1.4831514640053896, 104.06860431120361 1.4878443888087174, 104.06203200764794 1.1743366332880831, 103.5681703404662 1.1677657024466066, 103.57286484300595 1.4831514640053896))</geoRegion>
+      <polygonRegion/>
+      <referenceBand/>
+      <region/>
+      <subSamplingX>1</subSamplingX>
+      <subSamplingY>1</subSamplingY>
+      <tiePointGridNames/>
+      <vectorFile/>
+    </parameters>
+  </node>
+  <node id="band_select-daughters">
+    <operator>BandSelect</operator>
+    <sources>
+      <sourceProduct refid="subset"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <bandNamePattern/>
+      <selectedPolarisations/>
+      <selectedSubImages/>
+      <sourceBandNames>i_VV_11Jan2026,q_VV_11Jan2026,h2ph_VV_11Jan2026</sourceBandNames>
+    </parameters>
+  </node>
+  <node id="write-daughters">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="band_select-daughters"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <clearCacheAfterRowWrite>false</clearCacheAfterRowWrite>
+      <deleteOutputOnFailure>true</deleteOutputOnFailure>
+      <file>/home/caroline-oku/share-oku/snap_dcache_benchmark/20260111-coreg.znap</file>
+      <formatName>ZNAP</formatName>
+      <writeEntireTileRows>false</writeEntireTileRows>
+    </parameters>
+  </node>
+</graph>
