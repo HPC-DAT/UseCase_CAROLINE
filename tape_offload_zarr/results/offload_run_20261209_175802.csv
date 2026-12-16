@@ -1,0 +1,3 @@
+run,case,variant,n_files,GB,pack_s,upload_s,tape_wait_s,total_s,upload_MBps,on_tape
+run_20261209_175802,syn_1GB_1000f,tar,1,1.002,2.9,2.0,3052.8,3057.7,508.2,True
+run_20261209_175802,syn_1GB_1000f,zip,1,1.0,3.1,2.2,45.2,50.5,462.3,True
