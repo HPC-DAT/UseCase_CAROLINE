@@ -39,4 +39,4 @@ The figure below (from `analyse_tape_offload.ipynb`) shows the time spent in eac
 
 _Please note, we suspect that some of the 'tape wait' times can be inflated by dCache system protocols and the overhead of managing the tape storage, hence the difficulty in drawing strong conclusions between e.g. `zip` and `tar`._
 
-Further discussion of the results can also be found in https://github.com/HPC-DAT/UseCase_CAROLINE/issues/3#issuecomment-7623630059
+Further discussion of the results can also be found in https://github.com/HPC-DAT/UseCase_CAROLINE/issues/3#issuecomment-7623630059.
