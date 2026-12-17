@@ -24,3 +24,15 @@ To run it yourself you need:
 - `STACKS` (source Zarr stacks) and `TEST_ROOT` (a writable dCache tape directory) set for your project. 
 
 N.B. the files will stay on tape until (manually) cleaned up!
+
+### Findings
+
+**TL;DR:** The results suggest that packing the Zarr stack into a single file helps substantially to speed up the offloading to tape, especially for stacks with many files.
+
+In terms of whether to use `.zip` or `.tar` file formats, it seems that `.zip` is generally the more robust choice. That being said, the differences are not huge and it is difficult to draw strong conclusions.
+
+The figure below (from `analyse_tape_offload.ipynb`) shows the time spent in each stage of the offloading process for synthetic stacks (Zarr-like).
+
+<img width="675" height="623" alt="image" src="./results/figures/stage_times_synthetic.png" />
+
+_Please note, we suspect that some of the 'tape wait' times can be inflated by dCache system protocols and the overhead of managing the tape storage, hence the difficulty in drawing strong conclusions between e.g. `zip` and `tar`._
