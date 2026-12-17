@@ -4,6 +4,8 @@ How long does it take to get a Zarr stack onto tape at SURF, and does packing it
 
 Each stack is offloaded three ways: as the plain Zarr-like directory (`dir`), or first packed into one uncompressed `.zip` or `.tar`. The cases are synthetic stacks of random, incompressible chunks (1-10 GB, 100-10,000 files) and two existing CAROLINE stacks (amsterdam and assendelft).
 
+**See [below](#findings) for a summary of the results from these benchmarks.**
+
 ### Contents
 
 | Path | Description |
@@ -25,9 +27,9 @@ To run it yourself you need:
 
 N.B. the files will stay on tape until (manually) cleaned up!
 
-### Findings
+## Findings
 
-**TL;DR:** The results suggest that packing the Zarr stack into a single file helps substantially to speed up the offloading to tape, especially for stacks with many files.
+The results suggest that packing the Zarr stack into a single file helps substantially to speed up the offloading to tape, especially for stacks with many files.
 
 In terms of whether to use `.zip` or `.tar` file formats, it seems that `.zip` is generally the more robust choice. That being said, the differences are not huge and it is difficult to draw strong conclusions.
 
