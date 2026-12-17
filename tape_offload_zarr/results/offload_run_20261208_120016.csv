@@ -1,0 +1,4 @@
+run,case,variant,n_files,GB,pack_s,upload_s,tape_wait_s,total_s,upload_MBps,on_tape
+run_20261208_120016,assendelft,zip,1,4.785,15.9,8.8,10244.8,10269.4,544.3,True
+run_20261208_120016,assendelft,tar,1,4.788,10.2,9.3,60.2,79.7,514.4,True
+run_20261208_120016,assendelft,dir,1518,4.785,0,62.4,10816.1,10878.5,76.7,False
