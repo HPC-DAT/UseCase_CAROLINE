@@ -1,6 +1,6 @@
 ## Offloading Zarr stacks to dCache tape
 
-How long does it take to get a Zarr stack onto tape at SURF, and does packing it into a single file first help? This covers the **offloading** step only (writing to dCache and waiting until the data has a tape copy), not staging back from tape to disk. See [HPC-DAT/UseCase_CAROLINE#3](https://github.com/HPC-DAT/UseCase_CAROLINE/issues/3) for more details, including some discussion of the results.
+How long does it take to get a Zarr stack onto tape at SURF, and does packing it into a single file first help? This covers the **offloading** step only (writing to dCache and waiting until the data has a tape copy), not staging back from tape to disk. See [HPC-DAT/UseCase_CAROLINE#3](https://github.com/HPC-DAT/UseCase_CAROLINE/issues/3) for more details.
 
 Each stack is offloaded three ways: as the plain Zarr-like directory (`dir`), or first packed into one uncompressed `.zip` or `.tar`. The cases are synthetic stacks of random, incompressible chunks (1-10 GB, 100-10,000 files) and two existing CAROLINE stacks (amsterdam and assendelft).
 
@@ -38,3 +38,5 @@ The figure below (from `analyse_tape_offload.ipynb`) shows the time spent in eac
 <img width="675" height="623" alt="image" src="./results/figures/stage_times_synthetic.png" />
 
 _Please note, we suspect that some of the 'tape wait' times can be inflated by dCache system protocols and the overhead of managing the tape storage, hence the difficulty in drawing strong conclusions between e.g. `zip` and `tar`._
+
+Further discussion of the results can also be found in https://github.com/HPC-DAT/UseCase_CAROLINE/issues/3#issuecomment-7623630059
